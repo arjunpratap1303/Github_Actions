@@ -1,157 +1,73 @@
-# 📚 Daily Learning Tracker
+# Daily Learning Tracker
 
-A basic React app for logging what you learn each day: the topic, the minutes you spent, and optional notes.
+A basic React app for logging what you learn each day: the topic, the minutes spent, and optional notes.
 
-The project is kept small on purpose. It is a practice playground for **GitHub Actions** (CI/CD), so the app code stays easy to read and the focus stays on the pipeline.
+The project is small on purpose. It is a practice project for GitHub Actions (CI), so the app code is kept simple.
 
----
+## Features
 
-## 📑 Table of Contents
+- Sidebar navigation with 4 pages
+- Dashboard: minutes learned today, last 7 days, current streak, and 5 recent entries
+- Add Entry: topic, minutes, and optional notes
+- History: table of all entries with a search box and delete buttons
+- About: short description of the project
+- Data is saved in the browser (localStorage), so it stays after a page reload. There is no backend.
 
-1. [Features](#-features)
-2. [Tech Stack](#-tech-stack)
-3. [Folder Structure](#-folder-structure)
-4. [Getting Started](#-getting-started)
-5. [Available Scripts](#-available-scripts)
-6. [How the App Works](#-how-the-app-works)
-7. [Testing](#-testing)
-8. [GitHub Actions (CI)](#-github-actions-ci)
-9. [Pushing to GitHub for the First Time](#-pushing-to-github-for-the-first-time)
-10. [Practice Ideas for GitHub Actions](#-practice-ideas-for-github-actions)
-11. [Troubleshooting](#-troubleshooting)
+## Tech Stack
 
----
+- React: UI library
+- Vite: dev server and build tool
+- React Router: page navigation
+- Bootstrap 5: styling
+- Vitest and React Testing Library: tests
+- ESLint: code linting
+- GitHub Actions: CI pipeline
 
-## ✨ Features
+## Folder Structure
 
-- **Sidebar navigation** (collapses to a hamburger menu on mobile) with 4 pages
-- **Dashboard**: minutes learned today, last 7 days, current streak, and 5 recent entries
-- **Add Entry**: topic, minutes, and optional notes
-- **History**: full table with a topic search box and delete buttons
-- **About**: short description of the project
-- Data is saved in the browser's **localStorage**, so it survives page reloads (no backend needed)
+- `.github/workflows/ci.yml`: CI pipeline (lint, test, build)
+- `.github/workflows/first_action.yml`: simple manual workflow for practice
+- `src/components/`: Sidebar, StatCard, EntryForm, EntryList
+- `src/pages/`: Dashboard, AddEntry, History, About
+- `src/utils/storage.js`: helper functions for localStorage, dates, weekly total, and streak
+- `src/App.jsx`: layout, routes, and app state
+- `src/App.test.jsx`: tests
+- `src/main.jsx`: entry point
+- `index.html`: HTML page loaded by Vite
+- `vite.config.js`: Vite and Vitest settings
+- `eslint.config.js`: ESLint rules
+- `package.json`: scripts and dependencies
 
----
+## Getting Started
 
-## 🛠 Tech Stack
+You need Node.js 22.12 or newer, npm, and Git.
 
-| Tool | Purpose |
-|------|---------|
-| [React](https://react.dev/) | UI library |
-| [Vite](https://vite.dev/) | Dev server and build tool |
-| [React Router](https://reactrouter.com/) | Page navigation (`HashRouter`) |
-| [Bootstrap 5](https://getbootstrap.com/) + [Bootstrap Icons](https://icons.getbootstrap.com/) | Styling and icons |
-| [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) | Unit tests |
-| [ESLint](https://eslint.org/) | Code linting |
-| [GitHub Actions](https://docs.github.com/en/actions) | CI pipeline (lint → test → build) |
-
----
-
-## 📁 Folder Structure
-
-```
-GithubActions/
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # GitHub Actions pipeline
-├── src/
-│   ├── components/
-│   │   ├── Sidebar.jsx         # Dark sidebar / mobile hamburger menu
-│   │   ├── StatCard.jsx        # Number card used on the dashboard
-│   │   ├── EntryForm.jsx       # Form to add a new entry
-│   │   └── EntryList.jsx       # Table of entries (optional delete button)
-│   ├── pages/
-│   │   ├── Dashboard.jsx       # Stats + recent entries
-│   │   ├── AddEntry.jsx        # Page wrapping the form
-│   │   ├── History.jsx         # Search + full entry table
-│   │   └── About.jsx           # Project description
-│   ├── utils/
-│   │   └── storage.js          # localStorage, date, week total, streak helpers
-│   ├── App.jsx                 # Layout, routes, and the app state
-│   ├── App.css                 # Custom styles (sidebar, layout)
-│   ├── App.test.jsx            # Tests for the app and helpers
-│   ├── main.jsx                # Entry point, mounts <App /> into the page
-│   └── setupTests.js           # Test setup (jest-dom matchers)
-├── index.html                  # HTML shell loaded by Vite
-├── vite.config.js              # Vite + Vitest config
-├── eslint.config.js            # ESLint rules
-├── package.json                # Scripts and dependencies
-├── .gitignore                  # Files Git should ignore
-└── README.md                   # This file
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) **22.12 or newer** (24 recommended)
-- npm (comes with Node.js)
-- [Git](https://git-scm.com/)
-
-Check your versions:
+Install and run:
 
 ```bash
-node -v
-npm -v
-```
-
-### Install and run
-
-```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start the dev server
 npm run dev
 ```
 
 Open the URL printed in the terminal (usually http://localhost:5173).
 
----
+## Available Scripts
 
-## 📜 Available Scripts
+- `npm run dev`: start the dev server
+- `npm run build`: build the app into the `dist/` folder
+- `npm run preview`: serve the `dist/` build locally
+- `npm run lint`: check the code with ESLint
+- `npm test`: run all tests once (CI uses this)
+- `npm run test:watch`: run tests in watch mode
 
-| Command | What it does |
-|---------|--------------|
-| `npm run dev` | Starts the dev server with hot reload |
-| `npm run build` | Builds the production version into `dist/` |
-| `npm run preview` | Serves the `dist/` build locally to check it |
-| `npm run lint` | Checks the code with ESLint |
-| `npm test` | Runs all tests once (this is what CI uses) |
-| `npm run test:watch` | Runs tests in watch mode while you code |
+## How the App Works
 
----
-
-## ⚙ How the App Works
-
-```
-main.jsx             (wraps the app in <HashRouter>)
-  └── App.jsx        (state: entries[], routes, layout)
-        ├── Sidebar                      always visible
-        └── Routes
-              ├── /         Dashboard   → StatCard ×3 + EntryList (5 latest)
-              ├── /add      AddEntry    → EntryForm
-              ├── /history  History     → search + EntryList (with delete)
-              └── /about    About
-                      │
-              utils/storage.js (localStorage + stats helpers)
-```
-
-1. **`main.jsx`** wraps the app in `HashRouter`, so URLs look like `/#/history`. This works on GitHub Pages without extra setup.
-2. **`App.jsx`** keeps the list of entries in React state and passes it to the pages as props. On first load it reads saved entries from localStorage.
-3. Every time the entries change, a `useEffect` saves them back to localStorage.
-4. **`Sidebar`** uses `NavLink`, which highlights the current page.
-5. **`EntryForm`** validates the input (topic not empty, minutes greater than 0), then calls `onAdd`.
-6. **`EntryList`** renders a table. The delete button only shows when `onDelete` is passed (History page).
-7. **`storage.js`** has small helper functions:
-   - `loadEntries()` / `saveEntries()` read and write localStorage
-   - `todayString()` returns a date as `YYYY-MM-DD`
-   - `totalMinutesForDate()` adds up the minutes for one date
-   - `totalMinutesLastWeek()` adds up the last 7 days
-   - `currentStreak()` counts consecutive days with an entry (still alive if today is empty but yesterday is logged)
-   - `formatMinutes()` turns `90` into `1h 30m`
+1. `main.jsx` starts the app and wraps it in a router.
+2. `App.jsx` keeps the list of entries in state and passes it to the pages. On first load it reads saved entries from localStorage.
+3. Each time the entries change, they are saved to localStorage again.
+4. `EntryForm` checks the input (topic not empty, minutes greater than 0) and then adds the entry.
+5. `EntryList` shows entries in a table. The delete button only appears on the History page.
+6. `storage.js` has the helper functions: load and save entries, today's date, minutes for a date, minutes for the last week, current streak, and minutes formatting (90 becomes 1h 30m).
 
 An entry looks like this:
 
@@ -165,120 +81,65 @@ An entry looks like this:
 }
 ```
 
----
+## Testing
 
-## 🧪 Testing
+Tests are in `src/App.test.jsx`. They check that:
 
-Tests live in [src/App.test.jsx](src/App.test.jsx). They check that:
-
-- The dashboard and all sidebar links render
+- The dashboard and sidebar links show up
 - Navigation to the About page works
-- Adding an entry shows it in History
-- History search filters entries, and delete removes one
-- The helpers `todayString`, `totalMinutesForDate`, `totalMinutesLastWeek`, `currentStreak` and `formatMinutes` return correct values
+- An added entry appears in History
+- History search and delete work
+- The helper functions return correct values
 
-Run them:
+Run them with:
 
 ```bash
 npm test
 ```
 
----
+## GitHub Actions (CI)
 
-## 🤖 GitHub Actions (CI)
+The main workflow is `.github/workflows/ci.yml`.
 
-The workflow file is [.github/workflows/ci.yml](.github/workflows/ci.yml).
+It runs when:
 
-### When does it run?
+- you push to `main`
+- a pull request targets `main`
+- you start it by hand with the Run workflow button in the Actions tab
 
-| Trigger | Meaning |
-|---------|---------|
-| `push` to `main` | Every time you push commits to `main` |
-| `pull_request` to `main` | Every time a PR targeting `main` is opened or updated |
-| `workflow_dispatch` | Manual run with the **Run workflow** button in the **Actions** tab |
+It has one job, `build-and-test`, which runs on an Ubuntu machine hosted by GitHub. The steps are:
 
-### What does it do?
+1. Checkout the code
+2. Set up Node.js 24
+3. Install dependencies with `npm ci`
+4. Lint with `npm run lint`
+5. Test with `npm test`
+6. Build with `npm run build`
+7. Upload the `dist/` folder as a build artifact
 
-One job, `build-and-test`, runs on an Ubuntu machine hosted by GitHub:
+If a step fails, the later steps do not run and the run is marked as failed.
 
-| Step | Command | Purpose |
-|------|---------|---------|
-| Checkout code | `actions/checkout@v4` | Downloads your repo into the runner |
-| Set up Node.js | `actions/setup-node@v4` | Installs Node 24 and caches npm packages |
-| Install dependencies | `npm ci` | Clean install using the exact versions in `package-lock.json` |
-| Lint | `npm run lint` | Fails if ESLint finds problems |
-| Test | `npm test` | Fails if any test fails |
-| Build | `npm run build` | Fails if the app does not compile |
-| Upload build artifact | `actions/upload-artifact@v4` | Saves `dist/` so you can download it from the run page |
+The second workflow, `.github/workflows/first_action.yml`, only runs by hand. It prints two lines of text and is used to learn the basics of workflow files.
 
-If any step fails, the next steps do not run and the run is marked with a red ❌.
+### Key terms
 
-### Key GitHub Actions terms
+- Workflow: a YAML file in `.github/workflows/` that describes an automated process
+- Event: what starts a workflow, such as `push` or `pull_request`
+- Job: a group of steps that runs on one machine
+- Step: one command or one reusable action
+- Runner: the machine that runs the job
+- Artifact: a file saved from a run that you can download later
 
-- **Workflow**: a YAML file in `.github/workflows/`. It describes an automated process.
-- **Event (trigger)**: what starts the workflow (`push`, `pull_request`, and so on).
-- **Job**: a group of steps that runs on one machine (runner).
-- **Step**: a single command (`run:`) or a reusable action (`uses:`).
-- **Runner**: the virtual machine that executes the job (here: `ubuntu-latest`).
-- **Action**: a reusable building block, for example `actions/checkout`.
-- **Artifact**: a file or folder saved from a run so you can download it later.
+### See a run
 
-### See it in action
-
-1. Push the code to GitHub (see the next section).
-2. Open your repo on GitHub and click the **Actions** tab.
+1. Push the code to GitHub.
+2. Open the repository on GitHub and click the Actions tab.
 3. Click the latest run to see each step and its logs.
 
----
+## Troubleshooting
 
-## 📤 Pushing to GitHub for the First Time
-
-1. Create a new **empty** repository on GitHub (do not add a README there).
-2. In this folder, run:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: daily learning tracker"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-3. Open the **Actions** tab. The CI workflow starts on its own.
-
----
-
-## 🎯 Practice Ideas for GitHub Actions
-
-Try these in order, from easy to harder:
-
-1. **Break the build on purpose.** Make a test fail, push it, and watch CI turn red. Then fix it.
-2. **Use a pull request.** Create a branch, push it, open a PR, and see the checks on the PR page.
-3. **Branch protection.** In repo **Settings → Branches**, require the CI check to pass before merging.
-4. **Matrix build.** Run the job on several Node versions:
-   ```yaml
-   strategy:
-     matrix:
-       node-version: [22, 24]
-   ```
-5. **Status badge.** Add this to the top of the README:
-   ```markdown
-   ![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
-   ```
-6. **Deploy to GitHub Pages.** Add a second workflow that builds and deploys `dist/` (set `base: '/<your-repo>/'` in `vite.config.js`).
-7. **Scheduled run.** Add `schedule: - cron: '0 6 * * *'` to run the pipeline every day.
-8. **Secrets.** Add a secret in **Settings → Secrets and variables → Actions** and read it in a step with `${{ secrets.MY_SECRET }}`.
-9. **Separate jobs.** Split lint, test, and build into separate jobs and connect them with `needs:`.
-
----
-
-## 🩺 Troubleshooting
-
-| Problem | Fix |
-|---------|-----|
-| `npm ci` fails in CI | Make sure `package-lock.json` is committed and matches `package.json`. Run `npm install` locally and commit the lock file. |
-| CI does not start | Check that the file is at exactly `.github/workflows/ci.yml` and that you pushed to the `main` branch. |
-| Node version error | Use Node 22.12 or newer locally. CI uses Node 24. |
-| Port 5173 is busy | Vite picks the next free port. Use the URL printed in the terminal. |
-| Old data in the app | Open browser DevTools → Application → Local Storage and delete the `daily-learning-entries` key. |
+- `npm ci` fails in CI: make sure `package-lock.json` is committed. Run `npm install` locally and commit the lock file.
+- CI does not start: check that the file is at `.github/workflows/ci.yml` and that you pushed to the `main` branch.
+- Node version error: use Node 22.12 or newer locally. CI uses Node 24.
+- Port 5173 is busy: Vite uses the next free port. Use the URL printed in the terminal.
+- Old data in the app: open browser DevTools, go to Application, then Local Storage, and delete the `daily-learning-entries` key.
