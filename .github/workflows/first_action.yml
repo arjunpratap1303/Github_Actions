@@ -1,0 +1,130 @@
+# ==========================================================
+# PART 1: HOW TO READ THIS FILE (YAML basics)
+# ==========================================================
+# This file is written in YAML. It uses only three ideas:
+#
+# 1. key: value
+#    The word before the colon is a setting name, and the part
+#    after it is the setting's value.
+#
+# 2. Indentation (spaces at the start of a line)
+#    A line indented under another line belongs to it, like
+#    folders inside folders. Use SPACES only, never the Tab key.
+#    Two spaces per level is the usual convention.
+#
+# 3. A dash (-) starts one item in a list.
+
+# ==========================================================
+# PART 2: WHAT THIS WORKFLOW DOES, START TO FINISH
+# ==========================================================
+# You click "Run workflow" on GitHub. Then GitHub:
+#   1. Borrows a temporary Linux computer in its cloud.
+#   2. Runs "echo hello world" on it, then "echo arjun".
+#   3. Saves everything those commands printed as a log.
+#   4. Deletes the computer.
+# You then read the log in the Actions tab.
+# ==========================================================
+
+
+# ----------------------------------------------------------
+# name
+# WHAT:  The title of this workflow.
+# WHY:   So you can find it in the Actions tab, in the list on
+#        the left. With ten workflows, the titles tell them apart.
+# EFFECT: Display only. Changing it changes no behaviour.
+# REQUIRED? No. Without it GitHub shows the file path.
+# ----------------------------------------------------------
+name: First_manual_workflow
+
+
+# ----------------------------------------------------------
+# on
+# WHAT:  The trigger. It answers "what event starts this workflow?"
+# WHY:   A workflow does nothing until something starts it. This
+#        line says what that something is.
+# VALUE: workflow_dispatch means "a person clicks a button".
+#        The button is "Run workflow" in the Actions tab.
+# EFFECT: Pushing code, opening a pull request, or waiting does
+#         NOT start this workflow. Only the button does.
+# REQUIRED? Yes.
+# LATER:  You will swap this for triggers like push or
+#         pull_request, which start it automatically.
+# ----------------------------------------------------------
+on: workflow_dispatch
+
+
+# ----------------------------------------------------------
+# jobs
+# WHAT:  The section that holds all the work.
+# WHY:   GitHub needs to know what to do once triggered.
+# IDEA:  Work is divided into JOBS. A job is a group of steps
+#        that runs on one computer. This file has one job.
+#        Big projects often have several, for example "build",
+#        "test" and "deploy".
+# REQUIRED? Yes.
+# ----------------------------------------------------------
+jobs:
+
+  # --------------------------------------------------------
+  # first_job
+  # WHAT:  The ID of this job. It is a nickname you choose.
+  # WHY:   Other jobs can refer to it. For example, a later job
+  #        could say "needs: first_job" to wait for this one.
+  # RULES: Use letters, numbers, - or _ with no spaces, and
+  #        don't start with a number.
+  # NOTE:  This is only a label. It doesn't change what runs.
+  # --------------------------------------------------------
+  first_job:
+
+    # ------------------------------------------------------
+    # runs-on
+    # WHAT:  The type of computer (called a "runner") this job
+    #        runs on.
+    # WHY:   Your code needs a machine to execute on, and GitHub
+    #        provides one so you don't have to set it up.
+    # VALUE: ubuntu-latest is a Linux machine with a recent
+    #        Ubuntu. Other choices: windows-latest, macos-latest.
+    # EFFECT: The machine is created when the job starts and
+    #         wiped when it ends. Every run starts completely
+    #         clean, so nothing carries over from the last run.
+    # REQUIRED? Yes.
+    # ------------------------------------------------------
+    runs-on: ubuntu-latest
+
+    # ------------------------------------------------------
+    # steps
+    # WHAT:  The to-do list for this job.
+    # WHY:   A job is made of small actions, and each action is
+    #        one step.
+    # RULES: Steps run top to bottom, in order, on the same
+    #        computer. If one step fails, the remaining steps
+    #        are skipped and the job is marked failed.
+    # EACH STEP starts with a dash (-).
+    # ------------------------------------------------------
+    steps:
+
+      # ---------------- STEP 1 ----------------
+      # name: the label shown for this step in the log.
+      #       Optional, but without it the log shows the raw
+      #       command, which is harder to read.
+      # run:  the command GitHub types into the machine's
+      #       terminal. It is the same as typing it yourself.
+      #
+      # echo: a built-in command that prints text.
+      #       Why it matters: run: "hello world" (no echo) makes
+      #       the terminal look for a program named "hello",
+      #       which doesn't exist, so the step fails with
+      #       "command not found". echo "hello world" prints
+      #       the words, so the step succeeds.
+      #
+      # LOG OUTPUT:  hello world
+      - name: print greeting
+        run: echo "hello world"
+
+      # ---------------- STEP 2 ----------------
+      # The same pattern as step 1.
+      # It runs only if step 1 succeeded.
+      #
+      # LOG OUTPUT:  arjun
+      - name: print name
+        run: echo "arjun"
